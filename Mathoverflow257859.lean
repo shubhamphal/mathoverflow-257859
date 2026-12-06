@@ -4226,7 +4226,7 @@ private lemma finrank_bimodDer_ge3 {d : ℕ} [hd : NeZero d] (hd3 : 3 ≤ d) :
               calc b1 + frobTrace d a1 + (b1 ^ 2 + frobTrace d a1)
                   = (frobTrace d a1 + frobTrace d a1) + (b1 + b1 ^ 2) := by abel
                 _ = b1 ^ 4 := by
-                    rw [gf2_add_self, zero_add]; exact (heq0 _ _).mp (by rwa [add_assoc] at h0)
+                    rw [gf2_add_self, zero_add]; exact (heq0 _ _).mp h0
             have hodd_b1 := oddFrobSum_f8TraceKer hd3 hb1
             rw [if_pos heven] at hodd_b1
             refine ⟨by simp, by simp, ?_, ?_⟩
