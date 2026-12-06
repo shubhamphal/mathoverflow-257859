@@ -1,0 +1,206 @@
+version: "v0.4"
+
+project:
+  name: mathoverflow-257859
+  description: >-
+    Lean 4 formalization resolving MathOverflow question 257859 (posed by Mare)
+    by constructing finite-dimensional non-semisimple local two-sided
+    self-injective associative algebras over a field whose first Hochschild
+    cohomology vanishes: establishes the augmentation isomorphism
+    Ext^1_{A (x)_K A^op}(A, A) ~= Der_K(A, A) / InnDer_K(A) and two-sided
+    self-injectivity from nondegenerate Frobenius linear forms, introduces for
+    every d >= 1 a 2d(d + 3)-dimensional local non-semisimple Frobenius
+    F_2-algebra A_d of Jacobson radical nilpotency index d + 4 with residue
+    field F_{2^d} and odd-d Nakayama automorphism x^i y^j u |-> x^i y^j u^8,
+    determines the exact dimensions of Z(A_d) and HH^1(A_d) including the
+    period-6 law 3 * 1_{2|d} + 2 * 1_{3|d} for all d >= 3 (so HH^1(A_d) = 0 iff
+    d > 1 and gcd(d, 6) = 1, giving the 80-dimensional counterexample A_5 and
+    the infinite family A_{6n+5}), and proves unconditional nonvanishing of
+    HH^1 over arbitrary fields for all finite-dimensional commutative local
+    non-semisimple algebras and all truncated skew-polynomial local Frobenius
+    algebras L[x; sigma] / (x^n) with n >= 2.
+  authors:
+    - Shubham Milind Phal
+    - Gemini (Google DeepMind)
+  license: Apache-2.0
+  responsible_maintainers:
+    - Shubham Milind Phal
+
+classification:
+  arxiv:
+    - math.KT
+    - math.RA
+    - math.RT
+  msc2020:
+    - "16D50"
+    - "16E40"
+    - "16L60"
+    - "16W25"
+    - "18G15"
+
+sources:
+  - type: forum
+    title: "First Hochschild cohomology in a local selfinjective algebra"
+    authors:
+      - Mare
+    location: "https://mathoverflow.net/questions/257859"
+    relationship: background
+    note: >-
+      MathOverflow question 257859 (asked December 22, 2016) asking whether
+      there exists a finite-dimensional non-semisimple local self-injective
+      algebra A over a field K such that Ext^1_{A^e}(A, A) = 0.
+    license: CC-BY-SA-4.0
+    author_endorsement: not-contacted
+  - type: original-proof
+    title: "Vanishing first Hochschild cohomology of local self-injective algebras"
+    authors:
+      - Shubham Milind Phal
+      - Gemini (Google DeepMind)
+    location: "paper/mathoverflow_257859.pdf"
+    relationship: other
+    note: >-
+      Companion exposition bundled at paper/mathoverflow_257859.tex and
+      paper/mathoverflow_257859.pdf with line-anchored correspondence to
+      Mathoverflow257859.lean.
+    license: Apache-2.0
+    author_endorsement: participated
+
+status:
+  scope: complete
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Gemini
+      framework: Google DeepMind multi-agent proving harness
+      tool_setup: >-
+        Gemini multi-agent system performing proof construction, Lean 4
+        formalization against Mathlib, kernel and axiom verification,
+        comparator checking, and AMS paper preparation.
+
+fidelity:
+  divergences: ""
+
+review:
+  status: self-assessed
+  reviewers:
+    - Shubham Milind Phal
+  notes: >-
+    Verified with zero sorry declarations, strict Mathlib standard linter
+    cleanliness, standard Lean axioms only (propext, Classical.choice,
+    Quot.sound), and independent comparator verification of all 19 exported
+    theorems (and all 72 proof obligations in comparator.json) against
+    Challenge.lean.
+
+alignment:
+  namespace: Mathoverflow257859
+  entrypoints:
+    - Mathoverflow257859.lean
+    - Challenge.lean
+    - Solution.lean
+  definitions:
+    - lean: Mathoverflow257859.algebraDerivations
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.1)"
+      note: "Mathoverflow257859.lean:L78. K-subspace Der_K(A, A) of K-linear derivations on a unital associative K-algebra A."
+    - lean: Mathoverflow257859.innerDerivations
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.1)"
+      note: "Mathoverflow257859.lean:L152. K-subspace InnDer_K(A) of inner derivations a |-> a w - w a."
+    - lean: Mathoverflow257859.OuterDerivations
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.1)"
+      note: "Mathoverflow257859.lean:L156. Quotient space OutDer_K(A) = Der_K(A, A) / InnDer_K(A) of outer K-derivations."
+    - lean: Mathoverflow257859.hochschildExtOneAddEquiv
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.1; Section 2.1)"
+      note: "Mathoverflow257859.lean:L525. Additive group isomorphism Ext^1_{A (x)_K A^op}(A, A) ~= OutDer_K(A) via the augmentation short exact sequence."
+    - lean: Mathoverflow257859.FrobAlg
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, eq. (1.2); Section 3, eq. (3.1))"
+      note: "Mathoverflow257859.lean:L1519. Frobenius-twisted local F_2-algebra A_d of dimension 2d(d + 3) on its normal-form right F_{2^d}-basis."
+    - lean: Mathoverflow257859.FrobAlg.frobeniusForm
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.2(3); Section 3)"
+      note: "Mathoverflow257859.lean:L2308. F_2-linear Frobenius functional lambda_d(a) = Tr_{F_{2^d}/F_2}(a_{1, d+2}) on A_d."
+    - lean: Mathoverflow257859.FrobAlg.nakayamaAut
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.2(3); Section 3)"
+      note: "Mathoverflow257859.lean:L2373. F_2-algebra automorphism nu_d(x^i y^j u) = x^i y^j u^8 on A_d."
+    - lean: Mathoverflow257859.TruncSkewPoly
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.6; Section 6.1, eq. (6.1))"
+      note: "Mathoverflow257859.lean:L5760. Truncated skew-polynomial K-algebra L[x; sigma] / (x^n) for a finite extension L/K and sigma in Aut_K(L)."
+  statements:
+    - lean: Mathoverflow257859.subsingleton_hochschildExtOne_iff
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.1; Section 2.1)"
+      note: "Mathoverflow257859.lean:L532. First Hochschild cohomology Ext^1_{A^e}(A, A) is trivial iff every K-derivation of A is inner."
+    - lean: Mathoverflow257859.nontrivial_hochschildExtOne_iff
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.1; Section 2.1)"
+      note: "Mathoverflow257859.lean:L548. First Hochschild cohomology Ext^1_{A^e}(A, A) is nontrivial iff A admits a non-inner K-derivation."
+    - lean: Mathoverflow257859.selfInjective_of_frobeniusForm
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.1; Section 2.1)"
+      note: "Mathoverflow257859.lean:L560. Any finite-dimensional K-algebra admitting a K-linear form with trivial left kernel is both left and right self-injective."
+    - lean: Mathoverflow257859.FrobAlg.defining_relations
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 3, Lemma 3.1)"
+      note: "Mathoverflow257859.lean:L2060. Verification of all Frobenius-twisted and non-homogeneous defining relations u x = x u^2, u y = y u^2, y x = x y + y^2, x^2 = y^{d+2}, and y^{d+3} = 0 in A_d."
+    - lean: Mathoverflow257859.FrobAlg.finrank_frobAlg
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.2(1); Section 3)"
+      note: "Mathoverflow257859.lean:L2084. Exact F_2-dimension dim_{F_2} A_d = 2d(d + 3) for every d >= 1."
+    - lean: Mathoverflow257859.FrobAlg.not_isSemisimpleRing_frobAlg
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.2(2); Section 3)"
+      note: "Mathoverflow257859.lean:L2230. Non-semisimplicity of the local algebra A_d for every d >= 1."
+    - lean: Mathoverflow257859.FrobAlg.jacobsonRadical_nilpotency_frobAlg
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.2(2); Section 3)"
+      note: "Mathoverflow257859.lean:L2240. Exact Jacobson radical nilpotency index d + 4 of A_d (J(A_d)^{d+3} != 0 and J(A_d)^{d+4} = 0)."
+    - lean: Mathoverflow257859.FrobAlg.frobeniusForm_nondegenerate
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.2(3); Section 3)"
+      note: "Mathoverflow257859.lean:L2385. Nondegeneracy of the Frobenius functional lambda_d on A_d for every d >= 1."
+    - lean: Mathoverflow257859.FrobAlg.frobeniusForm_nakayama_of_odd
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.2(3); Section 3)"
+      note: "Mathoverflow257859.lean:L2523. Nakayama automorphism identity lambda_d(a b) = lambda_d(b nu_d(a)) on A_d for all odd d >= 1."
+    - lean: Mathoverflow257859.FrobAlg.selfInjective_frobAlg
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.2(3); Section 3)"
+      note: "Mathoverflow257859.lean:L2562. Both left and right self-injectivity of A_d for every d >= 1."
+    - lean: Mathoverflow257859.FrobAlg.finrank_center_frobAlg
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.3; Section 4.2, Proposition 4.2)"
+      note: "Mathoverflow257859.lean:L2809. Exact F_2-dimension of the center Z(A_d) for all d >= 1 (5 for d in {1, 2}, 4 for d = 3, 3 for even d >= 4, 1 for odd d >= 5)."
+    - lean: Mathoverflow257859.FrobAlg.finrank_outerDerivations_frobAlg
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.3; Section 4.5)"
+      note: "Mathoverflow257859.lean:L4862. Exact F_2-dimension of OutDer_{F_2}(A_d) for all d >= 1 (7 for d = 1, 5 for d = 2, and 3 * 1_{2|d} + 2 * 1_{3|d} for d >= 3)."
+    - lean: Mathoverflow257859.natCard_hochschildExtOne_frobAlg
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.3; Section 4.5)"
+      note: "Mathoverflow257859.lean:L5093. Exact finite cardinality 2^{dim HH^1(A_d)} of Ext^1_{A_d (x)_{F_2} A_d^op}(A_d, A_d) for every d >= 1."
+    - lean: Mathoverflow257859.subsingleton_hochschildExtOne_frobAlg_iff
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.3; Section 4.5)"
+      note: "Mathoverflow257859.lean:L5111. Complete characterization: Ext^1_{A_d^e}(A_d, A_d) = 0 iff d > 1 and gcd(d, 6) = 1."
+    - lean: Mathoverflow257859.minimal_counterexample_frobAlg5
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Corollary 1.4; Section 4.5)"
+      note: "Mathoverflow257859.lean:L5141. Package of properties and minimal dimension 80 of A_5 with Z(A_5) = F_2 and Ext^1_{A_5^e}(A_5, A_5) = 0."
+    - lean: Mathoverflow257859.infinite_family_vanishing_hochschildExtOne
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Corollary 1.4; Section 4.5)"
+      note: "Mathoverflow257859.lean:L5194. Infinite family A_{6n+5} of strictly increasing dimension 2(6n + 5)(6n + 8) with vanishing first Hochschild cohomology."
+    - lean: Mathoverflow257859.nontrivial_hochschildExtOne_of_commRing
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.5; Section 5)"
+      note: "Mathoverflow257859.lean:L5530. Unconditional nonvanishing of Ext^1_{A^e}(A, A) for every finite-dimensional commutative local non-semisimple algebra over any field."
+    - lean: Mathoverflow257859.nontrivial_hochschildExtOne_truncSkewPoly
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1.1, Theorem 1.6; Section 6.1)"
+      note: "Mathoverflow257859.lean:L6052. Locality, non-semisimplicity, two-sided self-injectivity, and nonvanishing of Ext^1_{B^e}(B, B) for L[x; sigma] / (x^n), n >= 2."
+    - lean: Mathoverflow257859.not_main
+      type: theorem
+      source: "paper/mathoverflow_257859.pdf (Section 1, eq. (1.1); Section 1.1, Corollary 1.4)"
+      note: "Mathoverflow257859.lean:L6275. Refutation of universal nonvanishing of Ext^1_{A (x)_K A^op}(A, A) for finite-dimensional local self-injective non-semisimple K-algebras, resolving MathOverflow question 257859."
